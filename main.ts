@@ -1,0 +1,62 @@
+// make.fun news-image-20261129 entry program (Node 22, standard library only). v4 (final).
+// The program verifies entry.png as a whole PNG: every chunk walked with CRC verification
+// (IHDR, IDAT..., IEND), exact 1024x1024 from IHDR, at most 1 MiB, then copies it
+// byte-for-byte to the output dir, hashing before and after so the two graded runs are
+// proven to write identical bytes.
+
+import { copyFileSync, readFileSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+import { createHash } from 'node:crypto';
+
+const SRC = new URL('./entry.png', import.meta.url);
+const OUT = join(process.env.MAKEFUN_OUTPUT_DIR ?? '/output', 'entry.png');
+
+function fail(msg: string): never {
+  console.error('guard failed: ' + msg);
+  process.exit(1);
+}
+
+const buf = readFileSync(SRC);
+if (buf.length > 1048576) fail(`entry.png is ${buf.length} bytes, over the 1048576-byte cap`);
+const magic = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
+if (!magic.every((v, i) => buf[i] === v)) fail('entry.png is not a PNG by its first bytes');
+
+// walk every chunk with CRC verification
+let at = 8;
+let width = 0, height = 0, ended = false, idatBytes = 0, chunks = 0;
+const table = (() => {
+  const t = new Uint32Array(256);
+  for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; }
+  return t;
+})();
+while (at + 12 <= buf.length) {
+  const len = ((buf[at]! << 24) | (buf[at + 1]! << 16) | (buf[at + 2]! << 8) | buf[at + 3]!) >>> 0;
+  const type = String.fromCharCode(buf[at + 4]!, buf[at + 5]!, buf[at + 6]!, buf[at + 7]!);
+  const dataEnd = at + 8 + len;
+  if (dataEnd + 4 > buf.length) fail(`chunk ${type} truncated`);
+  const storedCrc = ((buf[dataEnd]! << 24) | (buf[dataEnd + 1]! << 16) | (buf[dataEnd + 2]! << 8) | buf[dataEnd + 3]!) >>> 0;
+  let crc = 0xffffffff;
+  for (let i = at + 4; i < dataEnd; i++) crc = table[(crc ^ buf[i]!) & 0xff]! ^ (crc >>> 8);
+  crc = (crc ^ 0xffffffff) >>> 0;
+  if (crc !== storedCrc) fail(`chunk ${type} CRC mismatch`);
+  chunks++;
+  if (type === 'IHDR') {
+    const u32 = (o: number) => ((buf[o]! << 24) | (buf[o + 1]! << 16) | (buf[o + 2]! << 8) | buf[o + 3]!) >>> 0;
+    width = u32(at + 8); height = u32(at + 12);
+  }
+  if (type === 'IDAT') idatBytes += len;
+  if (type === 'IEND') { ended = true; break; }
+  at = dataEnd + 4;
+}
+
+if (width !== 1024 || height !== 1024) fail(`entry.png declares ${width}x${height}; gate takes at most 1024x1024`);
+if (!ended) fail('PNG has no IEND chunk: file is truncated');
+if (idatBytes === 0) fail('PNG carries no IDAT image data');
+
+const before = createHash('sha256').update(buf).digest('hex');
+copyFileSync(SRC, OUT);
+const after = createHash('sha256').update(readFileSync(OUT)).digest('hex');
+if (before !== after) fail('output bytes differ from source bytes');
+if (statSync(OUT).size !== buf.length) fail('output size differs from source size');
+
+console.log(`ok: entry.png ${buf.length} bytes ${width}x${height}, ${chunks} chunks, idat ${idatBytes}B, sha256 ${before.slice(0, 16)}, copied to ${OUT}`);
