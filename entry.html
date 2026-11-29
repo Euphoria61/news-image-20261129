@@ -2,37 +2,38 @@
 <html><head><meta charset="utf-8"><style>
 *{margin:0;padding:0;box-sizing:border-box;}
 body{width:1024px;height:1024px;background:#f2e9d5;font-family:Georgia,'Times New Roman',serif;color:#111;overflow:hidden;}
-.banner{background:#111;color:#f2e9d5;text-align:center;padding:10px 0 8px;}
-.banner .date{font-size:36px;font-weight:900;letter-spacing:2px;font-family:Arial,Helvetica,sans-serif;}
-.banner .sub{font-size:12px;letter-spacing:3px;margin-top:1px;}
 .banner{background:#111;color:#f2e9d5;text-align:center;padding:6px 0 5px;}
-.cols{display:flex;padding:6px 10px;gap:8px;}
+.banner .date{font-size:34px;font-weight:900;letter-spacing:2px;font-family:Arial,Helvetica,sans-serif;}
+.banner .sub{font-size:12px;letter-spacing:3px;margin-top:2px;}
+.cols{display:flex;padding:6px 10px;gap:9px;}
 .col{flex:1;min-width:0;}
-.hero{background:#161616;color:#f2e9d5;border:2px solid #111;padding:6px;margin-bottom:6px;}
-.hero .tag{font-size:10px;letter-spacing:2px;color:#c9b98a;font-family:Arial;}
-.hero h2{font-size:17px;line-height:1.1;margin:2px 0;font-family:Arial;font-weight:800;}
-.hero p{font-size:12px;line-height:1.25;color:#ddd;}
-.hero .pic{margin-top:4px;}
-.hero svg{display:block;}
-.svgwrap{background:#161616;border:2px solid #111;padding:4px;margin-bottom:8px;text-align:center;}
-.numbers{border:2px solid #111;padding:5px 7px;margin-bottom:6px;font-family:Arial;}
-.numbers .nt{font-size:11px;letter-spacing:2px;font-weight:800;border-bottom:1px solid #111;margin-bottom:3px;padding-bottom:2px;}
-.numbers table{width:100%;border-collapse:collapse;font-size:10.5px;}
+.hero{background:#161616;color:#f2e9d5;border:2px solid #111;padding:5px 7px;margin-bottom:6px;}
+.hero .tag{font-size:10.5px;letter-spacing:2px;color:#c9b98a;font-family:Arial;font-weight:700;}
+.hero h2{font-size:16px;line-height:1.06;margin:2px 0 3px;font-family:Arial;font-weight:900;}
+.hero p{font-size:11px;line-height:1.15;color:#e3e3e3;}
+.hero .pic{margin-top:2px;}
+.hero svg{display:block;height:28px;width:286px;}
+.numbers{border:2px solid #111;padding:5px 8px;margin-bottom:6px;font-family:Arial;}
+.numbers .nt{font-size:11.5px;letter-spacing:2px;font-weight:900;border-bottom:1px solid #111;margin-bottom:3px;padding-bottom:2px;}
+.numbers table{width:100%;border-collapse:collapse;font-size:10px;}
 .numbers td{padding:1px 2px;vertical-align:top;}
-.numbers td.n{font-weight:900;font-size:14px;width:58px;}
-.story{border-bottom:1px solid #999;padding:3px 0 3px;}
-.story .k{font-size:10px;letter-spacing:1px;color:#5a4a2a;font-family:Arial;text-transform:uppercase;}
-.story h3{font-size:14.5px;line-height:1.12;margin:1px 0;font-family:Arial;font-weight:700;}
-.story p{font-size:11px;line-height:1.25;}
-.timeline{border:2px solid #111;padding:5px 8px;margin-bottom:8px;font-family:Arial;font-size:11px;}
-.timeline .tt{font-weight:800;font-size:11px;letter-spacing:2px;border-bottom:1px solid #111;margin-bottom:3px;padding-bottom:1px;}
+.numbers td.n{font-weight:900;font-size:13px;width:64px;}
+.story{border-bottom:1px solid #999;padding:2px 0 2px;}
+.story .k{font-size:10px;letter-spacing:1px;color:#5a4a2a;font-family:Arial;text-transform:uppercase;font-weight:700;}
+.story h3{font-size:13px;line-height:1.08;margin:1px 0 1px;font-family:Arial;font-weight:800;}
+.story p{font-size:10px;line-height:1.15;}
+.timeline{border:2px solid #111;padding:5px 9px;margin-bottom:6px;font-family:Arial;font-size:10.5px;}
+.timeline .tt{font-weight:900;font-size:11.5px;letter-spacing:2px;border-bottom:1px solid #111;margin-bottom:3px;padding-bottom:1px;}
 .timeline div{padding:0.5px 0;}
 .datecheck{background:#111;color:#f2e9d5;text-align:center;padding:3px;font-family:Arial;}
 .datecheck .d1{font-size:11px;letter-spacing:3px;}
-.datecheck .d2{font-size:17px;font-weight:900;letter-spacing:1px;}
-.map{border:2px solid #111;background:#f2e9d5;padding:3px 6px;margin-bottom:6px;}
+.datecheck .d2{font-size:16px;font-weight:900;letter-spacing:1px;}
+.map{border:2px solid #111;background:#f2e9d5;padding:3px 7px;margin-bottom:6px;}
 .map .mt{font-size:12px;font-weight:900;letter-spacing:2px;font-family:Arial;border-bottom:1px solid #111;padding-bottom:2px;margin-bottom:2px;}
-.desk{border-top:3px solid #111;margin-top:2px;padding:3px 10px;font-family:Arial;font-size:10px;display:flex;justify-content:space-between;}
+.desk{border-top:3px solid #111;margin-top:2px;padding:3px 10px;font-family:Arial;font-size:10.5px;display:flex;justify-content:space-between;}
+.also{border:2px solid #111;padding:4px 8px;margin-bottom:5px;font-family:Arial;}
+.also .at{font-size:11.5px;font-weight:900;letter-spacing:2px;border-bottom:1px solid #111;margin-bottom:3px;padding-bottom:2px;}
+.also div{font-size:12px;line-height:1.55;padding:1px 0;}
 </style></head><body>
 
 <div class="banner">
@@ -47,26 +48,27 @@ body{width:1024px;height:1024px;background:#f2e9d5;font-family:Georgia,'Times Ne
     <div class="tag">№ 1 · ASADABAD, AFGHANISTAN · <span style="color:#eee">EXPLOSION</span></div>
     <h2>School blast in Kunar kills 10, wounds 110</h2>
     <p>An explosives depot beside a secondary school detonated Saturday morning in eastern Afghanistan, killing at least 10 and injuring over 110. Officials blamed negligent storage by mining firms. — AP, The Hindu, Xinhua</p>
-    <div class="pic"><svg width="282" height="52" viewBox="0 0 282 52"><rect width="282" height="52" fill="#221a10"/><rect x="18" y="20" width="52" height="24" fill="#c9b98a"/><polygon points="44,6 52,20 36,20" fill="#e8c67a"/><rect x="95" y="10" width="90" height="8" fill="#3a2f1e"/><rect x="95" y="26" width="70" height="6" fill="#3a2f1e"/><circle cx="230" cy="26" r="16" fill="none" stroke="#e8c67a" stroke-width="2"/><line x1="219" y1="37" x2="241" y2="15" stroke="#a32020" stroke-width="3"/><text x="10" y="46" fill="#c9b98a" font-size="8" font-family="Arial">KUNAR · ASADABAD · 10:00 LOCAL</text></svg></div>
+    <div class="pic"><svg width="286" height="46" viewBox="0 0 286 46"><rect width="286" height="46" fill="#221a10"/><rect x="18" y="16" width="52" height="22" fill="#c9b98a"/><polygon points="44,3 52,16 36,16" fill="#e8c67a"/><rect x="92" y="8" width="90" height="8" fill="#3a2f1e"/><rect x="92" y="22" width="70" height="6" fill="#3a2f1e"/><circle cx="232" cy="23" r="14" fill="none" stroke="#e8c67a" stroke-width="2"/><line x1="222" y1="33" x2="242" y2="13" stroke="#a32020" stroke-width="3"/><text x="10" y="42" fill="#c9b98a" font-size="9" font-family="Arial">KUNAR · ASADABAD · 10:00 LOCAL</text></svg></div>
   </div>
   <div class="hero">
     <div class="tag">№ 2 · ALGIERS, ALGERIA · <span style="color:#eee">ELECTION</span></div>
     <h2>Algerians vote: turnout tops July's 21.2%</h2>
     <p>Turnout in municipal and provincial polls reached 21.90% by 4pm — already above July's legislative final of 21.24%. 24 million voters chose among 162,864 candidates. — Daily News Egypt, ANIE</p>
-    <div class="pic"><svg width="282" height="52" viewBox="0 0 282 52"><rect width="282" height="52" fill="#221a10"/><rect x="16" y="14" width="10" height="30" fill="#3a2f1e"/><rect x="30" y="22" width="10" height="22" fill="#c9b98a"/><rect x="44" y="18" width="10" height="26" fill="#3a2f1e"/><rect x="58" y="10" width="10" height="34" fill="#e8c67a"/><text x="80" y="26" fill="#f2e9d5" font-size="14" font-family="Arial" font-weight="bold">21.90%</text><text x="80" y="42" fill="#c9b98a" font-size="8" font-family="Arial">ABOVE JULY'S 21.24% BY 4PM</text></svg></div>
+    <div class="pic"><svg width="286" height="46" viewBox="0 0 286 46"><rect width="286" height="46" fill="#221a10"/><rect x="16" y="13" width="10" height="26" fill="#3a2f1e"/><rect x="30" y="19" width="10" height="20" fill="#c9b98a"/><rect x="44" y="16" width="10" height="23" fill="#3a2f1e"/><rect x="58" y="9" width="10" height="30" fill="#e8c67a"/><text x="80" y="24" fill="#f2e9d5" font-size="15" font-family="Arial" font-weight="bold">21.90%</text><text x="80" y="39" fill="#c9b98a" font-size="9" font-family="Arial">ABOVE JULY'S 21.24% BY 4PM</text></svg></div>
   </div>
   <div class="hero">
     <div class="tag">№ 3 · TAIPEI, TAIWAN · <span style="color:#eee">ELECTION</span></div>
     <h2>Taiwan votes in local elections amid pressure</h2>
     <p>Voters across all 22 cities and counties chose mayors and chiefs; Beijing flew warplanes near the island and denounced Taipei's ruling-party candidate. — AP, Reuters</p>
-    <div class="pic"><svg width="282" height="52" viewBox="0 0 282 52"><rect width="282" height="52" fill="#221a10"/><rect x="12" y="30" width="180" height="2" fill="#3a2f1e"/><rect x="40" y="26" width="60" height="4" fill="#c9b98a"/><rect x="120" y="26" width="70" height="4" fill="#3a2f1e"/><circle cx="225" cy="16" r="6" fill="#e8c67a"/><path d="M215,22 l20,4 M215,30 l20,-4" stroke="#e8c67a" stroke-width="2"/><text x="200" y="46" fill="#c9b98a" font-size="8" font-family="Arial">BALLOTS CAST ACROSS 22 CITIES</text></svg></div>
+    <div class="pic"><svg width="286" height="46" viewBox="0 0 286 46"><rect width="286" height="46" fill="#221a10"/><rect x="12" y="26" width="180" height="2" fill="#3a2f1e"/><rect x="42" y="22" width="64" height="5" fill="#c9b98a"/><rect x="124" y="22" width="72" height="5" fill="#3a2f1e"/><circle cx="232" cy="12" r="6" fill="#e8c67a"/><path d="M222,18 l20,4 M222,26 l20,-4" stroke="#e8c67a" stroke-width="2"/><text x="202" y="42" fill="#c9b98a" font-size="9" font-family="Arial">BALLOTS CAST ACROSS 22 CITIES</text></svg></div>
   </div>
-  <div class="story"><div class="k">№ 4 · RIYADH, SAUDI ARABIA · STRIKE</div><h3>Saudi intercepts Houthi cruise missile at Riyadh</h3><p>Air defenses downed projectiles aimed at the capital's airport and south; Houthis claimed hits on Jazan refinery and power stations. — The Jerusalem Post</p></div>
-  <div class="story"><div class="k">№ 5 · SANA'A, YEMEN · AIRSTRIKES</div><h3>Sana'a strike wounds 15; Red Sea plant ablaze</h3><p>Early Saturday airstrikes on the capital wounded 15, Houthis said; a second strike ignited a power-plant fire in a Red Sea port city. — AP / Washington Post</p></div>
+  <div class="story"><div class="k">№ 4 · RIYADH, SAUDI ARABIA · STRIKE</div><h3>Saudi intercepts Houthi cruise missile at Riyadh</h3><p>Air defenses downed projectiles aimed at the capital's airport and south; Houthis claimed hits on Jazan refinery. — The Jerusalem Post</p></div>
+  <div class="story"><div class="k">№ 5 · SANA'A, YEMEN · AIRSTRIKES</div><h3>Sana'a strike wounds 15; Red Sea plant ablaze</h3><p>Saturday airstrikes on the capital wounded 15, Houthis said; a second strike ignited a power-plant fire in a Red Sea port. — AP / Washington Post</p></div>
   <div class="story"><div class="k">№ 6 · GULF OF OMAN · BLOCKADE</div><h3>US fires on ship breaching Iran ports blockade</h3><p>CENTCOM says "precision munitions" disabled the Palau-flagged Pacific Archer; 6 ships disabled, 158 redirected since mid-July. — AP / Euronews</p></div>
   <div class="story"><div class="k">№ 7 · TEHRAN, IRAN · STRAIT</div><h3>Iran: Hormuz "will remain closed" until demands met</h3><p>Army chief Amir Hatami, in a Navy Day message, said the strait stays shut until Iran's conditions are fulfilled. — ANI / ISNA</p></div>
   <div class="story"><div class="k">№ 8 · KUWAIT CITY, KUWAIT · DIPLOMACY</div><h3>Kuwait summons Iran envoy over drone strike</h3><p>A Thursday strike on a Kuwaiti military site killed two Italian technicians; Guterres urged restraint. — DW</p></div>
-  <div class="story"><div class="k">№ 9 · TEHRAN–BAGHDAD · TRADE</div><h3>Iran warns Iraq against cutting economic ties</h3><p>SNSC chief Rezaei met Baghdad's security chief as US pressure on Baghdad–Tehran trade, worth over $10bn a year, mounts. — Press TV / webindia123</p></div>
+  <div class="story"><div class="k">№ 9 · KYIV, UKRAINE · WAR</div><h3>Ukraine's long-range strikes hit record pace</h3><p>40 Russian oil and military-industrial sites hit in 50 days; strikes now span five seas and 2,400 km. — NYT / RBC-Ukraine</p></div>
+  <div class="story"><div class="k">№ 10 · MOSCOW, RUSSIA · FUEL</div><h3>Russian refinery output down 30% year on year</h3><p>IEA figures show gasoline −20%, diesel −30%; Moscow curbs fuel exports. — NYT / IEA</p></div>
 </div>
 
 <!-- MIDDLE COLUMN -->
@@ -81,39 +83,22 @@ body{width:1024px;height:1024px;background:#f2e9d5;font-family:Georgia,'Times Ne
       <tr><td class="n">158</td><td>ships redirected by US Iran blockade (CENTCOM)</td></tr>
       <tr><td class="n">38.6mn</td><td>Spaniards eligible in Sunday's snap election (Euronews)</td></tr>
       <tr><td class="n">30</td><td>killed as Myanmar jet hits village school (The Star)</td></tr>
-      <tr><td class="n">29</td><td>Sarawak seats won unopposed by GPS bloc (The Star)</td></tr>
     </table>
   </div>
-  <div class="svgwrap">
-    <svg width="240" height="120" viewBox="0 0 240 150" preserveAspectRatio="xMidYMid meet">
-      <rect width="240" height="150" fill="#161616"/>
-      <circle cx="120" cy="78" r="58" fill="none" stroke="#c9b98a" stroke-width="2"/>
-      <ellipse cx="120" cy="78" rx="58" ry="20" fill="none" stroke="#c9b98a" stroke-width="1"/>
-      <ellipse cx="120" cy="78" rx="24" ry="58" fill="none" stroke="#c9b98a" stroke-width="1"/>
-      <line x1="62" y1="78" x2="178" y2="78" stroke="#c9b98a" stroke-width="1"/>
-      <circle cx="86" cy="44" r="4" fill="#e8c67a"/><text x="92" y="42" fill="#f2e9d5" font-size="9" font-family="Arial">AFG</text>
-      <circle cx="76" cy="92" r="4" fill="#e8c67a"/><text x="82" y="104" fill="#f2e9d5" font-size="9" font-family="Arial">ALG</text>
-      <circle cx="170" cy="46" r="4" fill="#e8c67a"/><text x="176" y="44" fill="#f2e9d5" font-size="9" font-family="Arial">TWN</text>
-      <circle cx="176" cy="96" r="4" fill="#e8c67a"/><text x="140" y="112" fill="#f2e9d5" font-size="9" font-family="Arial">AUS</text>
-      <circle cx="120" cy="24" r="4" fill="#e8c67a"/><text x="126" y="22" fill="#f2e9d5" font-size="9" font-family="Arial">FIN</text>
-      <text x="120" y="145" fill="#c9b98a" font-size="10" font-family="Arial" text-anchor="middle">FIVE CONTINENTS, ONE DAY</text>
-    </svg>
-  </div>
-  <div class="story"><div class="k">№ 10 · KYIV, UKRAINE · WAR</div><h3>Ukraine's long-range strikes hit record pace</h3><p>40 Russian oil and military-industrial sites hit in 50 days; strikes now span five seas and 2,400 km. — NYT / RBC-Ukraine</p></div>
-  <div class="story"><div class="k">№ 11 · MOSCOW, RUSSIA · FUEL</div><h3>Russian refinery output down 30% year on year</h3><p>IEA figures show gasoline −20%, diesel −30%; Moscow curbs fuel exports. — NYT / IEA</p></div>
-  <div class="story"><div class="k">№ 12 · BENGHAZI, LIBYA · WAR AT SEA</div><h3>Russian warship Merkury sinks off Libya</h3><p>The warship went down with a helicopter aboard near Benghazi after Ukrainian strikes on Russian naval assets abroad. — RBC-Ukraine / NYT</p></div>
-  <div class="story"><div class="k">№ 13 · JERUSALEM, ISRAEL · POLITICS</div><h3>Netanyahu offers rival power-sharing talks</h3><p>Netanyahu and Eisenkot agreed to meet Sunday for coalition talks as Israel's post-October deadlock nears its deadline. — Euronews / NZ Herald</p></div>
-  <div class="story"><div class="k">№ 14 · GAZA · STRIKE</div><h3>MSF: Israeli strike near clinic kills two watchmen</h3><p>Doctors Without Borders voiced outrage; Israel said it killed two Hamas-linked guards. — Washington Post / AP</p></div>
-  <div class="story"><div class="k">№ 15 · MADRID, SPAIN · ELECTION</div><h3>Spain goes to the polls in snap election</h3><p>38.6 million eligible voters decide Sunday whether Pedro Sánchez stays in power after campaigning fell silent. — Euronews</p></div>
+  <div class="story"><div class="k">№ 14 · MADRID, SPAIN · ELECTION</div><h3>Spain goes to the polls in snap election</h3><p>38.6 million eligible voters decide Sunday whether Pedro Sánchez stays in power after campaigning fell silent. — Euronews</p></div>
+  <div class="story"><div class="k">№ 15 · TEHRAN–BAGHDAD · TRADE</div><h3>Iran warns Iraq against cutting economic ties</h3><p>SNSC chief Rezaei met Baghdad's security chief as US pressure on Baghdad–Tehran trade, worth over $10bn a year, mounts. — Press TV</p></div>
   <div class="story"><div class="k">№ 16 · TIRANA, ALBANIA · PROTEST</div><h3>Clashes in Tirana as protesters demand PM resigns</h3><p>Thousands confronted police calling on Edi Rama to step down. — AP / Euronews</p></div>
   <div class="story"><div class="k">№ 17 · NEW DELHI, INDIA · POLITICS</div><h3>India opposition unites against 850-seat expansion</h3><p>The INDIA bloc will jointly oppose the delimitation bill; Rahul Gandhi called it the BJP's "escape plan". — The Hindu / Indian Express</p></div>
+  <div class="story"><div class="k">№ 18 · MELBOURNE, AUSTRALIA · ELECTION</div><h3>Victoria votes; conservatives eye 12-year upset</h3><p>Victoria's state election could end Labor's 12-year rule in the trendsetting state. — Euronews / The Star</p></div>
+  <div class="story"><div class="k">№ 19 · WELLINGTON, NZ · ELECTION</div><h3>NZ official results in; Hipkins concedes no path</h3><p>Electoral Commission declared official results; Greens scored their biggest ever as voters rejected the coalition. — NZ Herald</p></div>
+  <div class="story"><div class="k">№ 20 · KARACHI, PAKISTAN · POLITICS</div><h3>Pakistan court bars Imran Khan from Senate race</h3><p>An appellate tribunal rejected the jailed ex-PM's nomination papers for the vacancy by-election. — The Star / Dawn</p></div>
 </div>
 
 <!-- RIGHT COLUMN -->
 <div class="col">
   <div class="map">
     <div class="mt">WHERE IT HAPPENED — 29 NOV 2026</div>
-    <svg width="300" height="120" viewBox="0 0 300 150" preserveAspectRatio="xMidYMid meet">
+    <svg width="300" height="110" viewBox="0 0 300 150" preserveAspectRatio="xMidYMid meet">
       <rect width="300" height="150" fill="#f2e9d5"/>
       <path d="M20,40 Q60,25 100,38 Q90,60 70,64 Q45,70 30,58 Z" fill="#d8cba9" stroke="#111"/>
       <path d="M115,60 Q140,45 165,58 Q160,80 140,88 Q120,84 115,60 Z" fill="#d8cba9" stroke="#111"/>
@@ -143,16 +128,19 @@ body{width:1024px;height:1024px;background:#f2e9d5;font-family:Georgia,'Times Ne
     <div>21:20 · NZ Commission declares official 2026 results (NZ Herald)</div>
     <div>all day · Ukraine launches 1,000+ drones on peak days (NYT)</div>
   </div>
-  <div class="story"><div class="k">№ 18 · MELBOURNE, AUSTRALIA · ELECTION</div><h3>Victoria votes; conservatives eye 12-year upset</h3><p>Victoria's state election could end Labor's 12-year rule in the trendsetting state. — Euronews / The Star</p></div>
-  <div class="story"><div class="k">№ 19 · WELLINGTON, NZ · ELECTION</div><h3>NZ official results in; Hipkins concedes no path</h3><p>Electoral Commission declared official results; Greens scored their biggest ever as voters rejected the coalition. — NZ Herald</p></div>
-  <div class="story"><div class="k">№ 20 · NEW YORK, USA · PARADE</div><h3>Macy's 100th parade do-over after first-ever delay</h3><p>Postponed by historic rain and winds, the Thanksgiving parade ran again with 100 balloons and 1,000 clowns. — AP / Euronews</p></div>
-  <div class="story"><div class="k">№ 21 · LOS ANGELES, USA · QUAKE</div><h3>Magnitude 5 earthquake hits Los Angeles</h3><p>A M5 quake shook the city overnight, NZ Herald's morning report led with it. — NZ Herald / USGS</p></div>
-  <div class="story"><div class="k">№ 22 · LIMA, PERU · FLOODS</div><h3>El Niño floods force hundreds from homes</h3><p>Overflowing rivers hit Peru and Ecuador, damaging roads and disrupting Ecuador's local elections. — Euronews</p></div>
-  <div class="story"><div class="k">№ 23 · KUCHING, MALAYSIA · ELECTION</div><h3>Sarawak: GPS wins 29 seats unopposed</h3><p>At close of nominations GPS had 29 seats without a contest; Zahid called it party unity. — The Star</p></div>
-  <div class="story"><div class="k">№ 24 · YANGON, MYANMAR · AIRSTRIKE</div><h3>Jet strike on village school kills 30 — opposition</h3><p>Myanmar's military airstrike on a village school killed at least 30, opposition groups said. — The Star</p></div>
-  <div class="story"><div class="k">№ 25 · JUBA, SOUTH SUDAN · ELECTION</div><h3>Voter registration extended one week to Dec 5</h3><p>NEC cited logistical gaps; 1.3 million registered ahead of the Feb 2027 first-ever vote. — Radio Tamazuj / DNE</p></div>
-  <div class="story"><div class="k">№ 26 · ABUJA, NIGERIA · ELECTION</div><h3>Nigeria tests BVAS machines in mock poll</h3><p>INEC ran mock accreditation in 2 units per ward across 8,838 wards before 2027 elections. — DNE / INEC</p></div>
-  <div class="story"><div class="k">№ 27 · EASTERN CAPE, SOUTH AFRICA · FUNERAL</div><h3>State funeral for Phumzile Mlambo-Ngcuka</h3><p>Ramaphosa delivered the eulogy for the former deputy president in eXesi. — SAnews / DNE</p></div>
+  <div class="also">
+    <div class="at">ALSO ON NOVEMBER 29</div>
+    <div>№ 24 · NEW YORK — Macy's 100th parade do-over after first-ever rain delay (AP)</div>
+    <div>№ 25 · LOS ANGELES — Magnitude 5 quake shakes the city overnight (USGS)</div>
+    <div>№ 26 · LIMA, PERU — El Niño floods force hundreds from homes (Euronews)</div>
+    <div>№ 27 · KUCHING — Sarawak: GPS wins 29 seats unopposed (The Star)</div>
+    <div>№ 28 · JUBA — Voter registration extended one week to Dec 5 (Radio Tamazuj)</div>
+    <div>№ 29 · ABUJA — Nigeria tests BVAS machines in mock poll (INEC)</div>
+    <div>№ 30 · EASTERN CAPE — State funeral for Phumzile Mlambo-Ngcuka (SAnews)</div>
+    <div>№ 31 · TBILISI — Georgia protesters mark sixth week of rallies (AP)</div>
+    <div>№ 32 · BOGOTÁ — Colombia floods: Chocó rivers burst their banks (Euronews)</div>
+    <div>№ 33 · PORT-AU-PRINCE — Haiti gang violence keeps schools shut (AP)</div>
+  </div>
 </div>
 </div>
 

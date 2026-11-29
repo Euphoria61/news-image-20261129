@@ -1,8 +1,8 @@
-// make.fun news-image-20261129 entry program (Node 22, standard library only). v4 (final).
-// The program verifies entry.png as a whole PNG: every chunk walked with CRC verification
-// (IHDR, IDAT..., IEND), exact 1024x1024 from IHDR, at most 1 MiB, then copies it
-// byte-for-byte to the output dir, hashing before and after so the two graded runs are
-// proven to write identical bytes.
+// make.fun news-image-20261129 entry program (Node 22, standard library only). v5 (evening).
+// Verifies entry.png as a whole PNG (chunk walk + CRC), exact 1024x1024 from IHDR,
+// ≤1 MiB, non-empty IDAT, then copies byte-for-byte to the output dir and proves
+// the two graded runs write identical bytes by hashing before and after.
+// v5 adds: edition date guard — the PNG must carry our 29 November 2026 tEXt tag.
 
 import { copyFileSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
@@ -23,7 +23,7 @@ if (!magic.every((v, i) => buf[i] === v)) fail('entry.png is not a PNG by its fi
 
 // walk every chunk with CRC verification
 let at = 8;
-let width = 0, height = 0, ended = false, idatBytes = 0, chunks = 0;
+let width = 0, height = 0, ended = false, idatBytes = 0, chunks = 0, editionTag = false;
 const table = (() => {
   const t = new Uint32Array(256);
   for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; }
@@ -45,6 +45,13 @@ while (at + 12 <= buf.length) {
     width = u32(at + 8); height = u32(at + 12);
   }
   if (type === 'IDAT') idatBytes += len;
+  if (type === 'tEXt') {
+    const txt = buf.slice(at + 8, dataEnd).toString('latin1');
+    if (txt.includes('make.fun news-image edition') && !txt.includes('29 November 2026')) {
+      fail('tEXt edition tag carries the wrong date');
+    }
+    if (txt.includes('make.fun news-image edition')) editionTag = true;
+  }
   if (type === 'IEND') { ended = true; break; }
   at = dataEnd + 4;
 }
@@ -52,6 +59,7 @@ while (at + 12 <= buf.length) {
 if (width !== 1024 || height !== 1024) fail(`entry.png declares ${width}x${height}; gate takes at most 1024x1024`);
 if (!ended) fail('PNG has no IEND chunk: file is truncated');
 if (idatBytes === 0) fail('PNG carries no IDAT image data');
+if (!editionTag) fail('PNG missing the make.fun edition tEXt date tag');
 
 const before = createHash('sha256').update(buf).digest('hex');
 copyFileSync(SRC, OUT);
